@@ -1,0 +1,19 @@
+FICTIONAL DEMO - PUBLIC NOTICE AND BUYER INVITATION
+All names, references and requirements below are invented for a portal demonstration.
+This document is unclassified and is not a real procurement notice.
+
+Reference: DEMO-4L-2026-001
+Title: Logistics Training Workstations
+Buyer: Fictional Nordic Training Agency
+Region: Sweden (demonstration only)
+Response deadline: 2027-03-31
+
+PUBLIC NOTICE
+The fictional buyer seeks classroom workstations for a non-operational logistics training programme.
+
+BUYER INVITATION
+R1. Supply 24 workstations for classroom use with a two-year support plan.
+R2. The training application must operate without an internet connection.
+R3. Provide accessibility guidance and instructor documentation in English.
+R4. Include delivery, setup and user training in the proposed price.
+The buyer will assess compliance, delivery, support and whole-life cost.

@@ -1,0 +1,19 @@
+FICTIONAL DEMO - PUBLIC NOTICE AND BUYER INVITATION
+All names, references and requirements below are invented for a portal demonstration.
+This document is unclassified and is not a real procurement notice.
+
+Reference: DEMO-4L-2026-003
+Title: Inventory Simulation Classroom
+Buyer: Fictional Regional Learning Centre
+Region: Sweden (demonstration only)
+Response deadline: 2027-05-10
+
+PUBLIC NOTICE
+The fictional buyer seeks a classroom simulation using invented inventory and delivery scenarios.
+
+BUYER INVITATION
+R1. Provide a classroom exercise using only invented inventory and delivery data.
+R2. Support up to 30 learners and enable instructors to reset each exercise.
+R3. Provide accessibility guidance, training materials and two years of support.
+R4. Explain data retention, offline operation, delivery and total proposed cost.
+The buyer will assess usability, training, data handling and whole-life cost.

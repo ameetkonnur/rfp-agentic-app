@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/agent-harness-run-request-v1.json",
+  "title": "Agent harness run request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "agent",
+    "environment",
+    "trigger",
+    "principal",
+    "input"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "binding": {
+          "type": "string"
+        }
+      }
+    },
+    "environment": {
+      "type": "string"
+    },
+    "trigger": {
+      "enum": [
+        "api",
+        "scheduled",
+        "event",
+        "orchestrator",
+        "manual",
+        "replay",
+        "evaluation"
+      ]
+    },
+    "principal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "purpose"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "user",
+            "service",
+            "agent",
+            "scheduler"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "tenantId": {
+          "type": "string"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "purpose": {
+          "type": "string"
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "workflowId": {
+          "type": "string"
+        },
+        "rfpId": {
+          "type": "string"
+        },
+        "parentRunId": {
+          "type": "string"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "causationId": {
+          "type": "string"
+        }
+      }
+    },
+    "input": {
+      "type": "object"
+    },
+    "inputReferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "id",
+          "version"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9
+    },
+    "deadlineAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "budgetOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxRunSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxModelCalls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxToolCalls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxCost": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

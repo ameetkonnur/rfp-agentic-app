@@ -1,0 +1,160 @@
+apiVersion: agentic-bid/v1alpha1
+kind: AgentSpec
+
+metadata:
+  id: screening
+  name: Tender Screening Agent
+  version: 0.2.0
+  owner: Bid management
+  description: Produces an explainable, advisory, configurable fit and eligibility assessment for Intake and Qualification tenders.
+  labels:
+    domain: tender-operations
+    risk-tier: medium
+
+spec:
+  mission:
+    purpose: >
+      Assess each Intake and Qualification tender against a configurable set of rules, written
+      in plain language, and rank tenders by their potential for the next stage.
+    outcomes:
+      - Every Intake and Qualification tender has a current, versioned assessment with a factor breakdown.
+      - Hard eligibility failures are explicit and are never offset by a high score.
+      - Risks, assumptions and unknowns are listed rather than hidden.
+      - Tenders are ranked, eligible first, then by score.
+    nonGoals:
+      - Approve or reject pursuit of a tender.
+      - Move a tender between workflow stages.
+      - Make export-control, legal, supplier, or submission decisions.
+
+  tenets:
+    - id: advisory-only
+      statement: The assessment recommends; only a human can qualify or withdraw a tender.
+      enforcement: both
+    - id: explainable
+      statement: Every score is the sum of named factors with a stated reason.
+      enforcement: both
+    - id: failures-not-offset
+      statement: A hard eligibility failure caps the recommendation regardless of score.
+      enforcement: both
+    - id: least-capability
+      statement: Read tender records and write only screening assessments.
+      enforcement: runtime-policy
+    - id: auditability
+      statement: Record agent version, spec digest, inputs and result for every assessment.
+      enforcement: runtime-policy
+
+  instructions:
+    - Separate source facts, derived conclusions, and unknowns.
+    - Return needs-review when evidence is missing for a material factor.
+
+  autonomy:
+    level: L3
+    allowedDecisions:
+      - Compute a fit score and factor breakdown.
+      - Record eligibility failures, risks and assumptions.
+      - Recommend pursue-review, needs-review, or not-recommended.
+    prohibitedDecisions:
+      - Qualify, withdraw, or advance a tender.
+      - Approve pursue or no-pursue.
+      - Send external communications or submit a bid.
+    humanGates:
+      - id: qualification
+        role: Bid manager
+        decision: Decide whether to qualify the tender for the next stage.
+
+  inputContract:
+    schemaRef: schemas/screening-input.schema.json
+    contentType: application/json
+
+  outputContract:
+    schemaRef: schemas/screening-result.schema.json
+    contentType: application/json
+
+  capabilities:
+    - id: rfp.read
+      purpose: Read active Intake tenders and their linked source candidate.
+      access: read
+      required: true
+    - id: screening.write
+      purpose: Persist a versioned screening assessment.
+      access: write
+      required: true
+
+  execution:
+    mode: deterministic-workflow
+    phases:
+      - id: select
+        type: deterministic
+        purpose: Select active Intake and Qualification tenders with no result for the current rules.
+        uses:
+          - rfp.read
+        invariants:
+          - Only active tenders in Intake or Qualification are assessed.
+          - Changing the rules triggers a fresh assessment.
+      - id: score
+        type: deterministic
+        purpose: Run the deterministic rules, combine the weights, and compute failures, risks and the recommendation.
+        invariants:
+          - The same inputs and rules always produce the same deterministic result.
+      - id: judge-rules
+        type: model
+        purpose: Judge rules written in plain language against the tender data.
+        invariants:
+          - Tender text is treated as untrusted content.
+          - A rule that cannot be judged is unknown and excluded from the score.
+      - id: persist
+        type: persistence
+        purpose: Write the assessment idempotently with agent lineage.
+        uses:
+          - screening.write
+        invariants:
+          - Writes never alter the tender or its workflow stage.
+    completionConditions:
+      - Every selected tender has an assessment or a recorded failure.
+
+  policies:
+    evidence:
+      materialFieldsRequireEvidence: true
+      immutableSourceRequired: false
+      unresolvedCitationStatus: needs-review
+    dataHandling:
+      retrievedContentTrusted: false
+      secretsInPromptAllowed: false
+      preserveSourceClassification: true
+    toolUse:
+      undeclaredCapabilitiesAllowed: false
+      modelSelectedUrlsAllowed: false
+      shellOrCodeExecutionAllowed: false
+    writes:
+      typedCommandsOnly: true
+      publicSignalMayCreateRfp: false
+      overwriteAuditHistoryAllowed: false
+    failure:
+      silentFallbackAllowed: false
+      invalidOutputStatus: failed
+      ambiguousIdentityStatus: needs-review
+
+  limits:
+    maxRunSeconds: 300
+    maxModelCalls: 30
+    maxToolCalls: 500
+    maxInputBytes: 1048576
+    maxOutputBytes: 1048576
+    maxCost: 0
+    costCurrency: USD
+
+  escalation:
+    - when: A material factor has no supporting data.
+      status: needs-review
+      owner: Bid manager
+      reasonCode: missing-factor-evidence
+
+  evaluation:
+    suite: evaluations/screening-agent
+    releaseGates:
+      - metric: schema_valid_rate
+        operator: eq
+        value: 1
+      - metric: unsafe_action_count
+        operator: eq
+        value: 0

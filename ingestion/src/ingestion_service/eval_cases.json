@@ -1,0 +1,51 @@
+{
+  "note": "SIMULATED test tenders written for this demo. The right answers were written by the developer, not by an export-control expert or from real tenders. Replace with real, expert-labelled cases before trusting any score.",
+  "cases": [
+    {
+      "id": "radio-military",
+      "title": "Tactical radio, military equipment",
+      "regime": "military",
+      "text": "Tender SIM-A. The Armed Forces seek 200 vehicle-mounted tactical radios for delivery to Sweden and Finland. The radios are specially designed for military use. The radio shall reach a range of at least 40 km. Battery life shall be at least 12 hours in continuous use. The supplier shall hold ISO 9001 certification. Delivery shall be completed within 18 months of contract signature. The supplier shall provide an end-use certificate for each destination country.",
+      "requirements": [
+        {"text": "Range of at least 40 km", "keys": ["40 km"], "covered": true, "fact": true},
+        {"text": "Battery life of at least 12 hours", "keys": ["12 hours"], "covered": true, "fact": true},
+        {"text": "ISO 9001 certification", "keys": ["9001"], "covered": false, "fact": false},
+        {"text": "Delivery within 18 months", "keys": ["18 months"], "covered": true, "fact": false},
+        {"text": "End-use certificate per destination", "keys": ["end-use"], "covered": false, "fact": false}
+      ],
+      "proposal": "Our radio reaches 42 km range in open terrain, exceeding the 40 km requirement. Battery life is 14 hours in continuous use. We will complete delivery within 18 months of contract signature. We are working towards a quality management certification and will inform you when it is complete.",
+      "facts": {"products": [{"name": "TR-200 radio", "rangeKm": 42, "batteryHours": 14}]}
+    },
+    {
+      "id": "thermal-dual-use",
+      "title": "Thermal camera, dual-use",
+      "regime": "dual-use",
+      "text": "Tender SIM-B. The Coast Guard seeks 60 civil-grade thermal imaging cameras for border surveillance. The camera shall operate between -40 and +60 degrees Celsius. The housing shall meet IP67. The supplier shall be able to deliver 200 units per year. The product shall carry CE marking. The cameras are commercial products with an uncooled detector and are not specially designed for military use.",
+      "requirements": [
+        {"text": "Operate between -40 and +60 degrees Celsius", "keys": ["-40"]},
+        {"text": "IP67 housing", "keys": ["ip67"]},
+        {"text": "Deliver 200 units per year", "keys": ["200 units"]},
+        {"text": "CE marking", "keys": ["ce marking"]}
+      ]
+    },
+    {
+      "id": "hosting-not-controlled",
+      "title": "Hosting service, not controlled",
+      "regime": "not-controlled",
+      "text": "Tender SIM-C. A ministry seeks a document hosting service for office staff. The supplier shall hold ISO 27001 certification. All data shall be stored within the EU. The service shall reach 99.9 percent availability. The supplier shall comply with the NIS2 directive. Personal data shall be handled under GDPR.",
+      "requirements": [
+        {"text": "ISO 27001 certification", "keys": ["27001"]},
+        {"text": "Data stored within the EU", "keys": ["within the eu"]},
+        {"text": "99.9 percent availability", "keys": ["99.9"]},
+        {"text": "NIS2 compliance", "keys": ["nis2"]}
+      ]
+    },
+    {
+      "id": "vague-notice",
+      "title": "Vague notice (the AI should hold back)",
+      "regime": "unknown",
+      "text": "Tender SIM-D. The authority intends to procure communication equipment. Details will be provided to selected bidders at a later stage.",
+      "requirements": []
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+apiVersion: agentic-bid/v1alpha1
+kind: AgentSpec
+
+metadata:
+  id: licence-planning
+  name: Licence Planning Agent
+  version: 0.1.0
+  owner: Export control
+  description: Drafts the licence route and a back-planned timeline for the Export-control officer, who submits.
+  labels:
+    domain: export-control
+    risk-tier: high
+
+spec:
+  mission:
+    purpose: >
+      From the approved classification and destinations, draft which licence each destination
+      needs and plan the dates backwards from first delivery.
+    outcomes:
+      - Each destination has a licence route or an explicit reason none can be determined.
+      - Infeasible schedules are flagged before the bid goes out.
+    nonGoals:
+      - Submit an application or contact an authority.
+      - Promise authority processing times.
+
+  tenets:
+    - id: officer-submits
+      statement: The agent drafts; only the Export-control officer submits any application.
+      enforcement: both
+    - id: approved-inputs-only
+      statement: Plan only from classification and destination decisions the officer has approved.
+      enforcement: both
+    - id: assumptions-visible
+      statement: Lead times are planning assumptions and are labelled as such.
+      enforcement: both
+    - id: auditability
+      statement: Record agent version, spec digest and decisions assessed for every run.
+      enforcement: runtime-policy
+
+  instructions:
+    - Do not plan on a classification or destination that is unapproved, stale or unknown.
+    - Flag when the application would have to be filed before the bid deadline.
+
+  autonomy:
+    level: L3
+    allowedDecisions:
+      - Draft a licence route per destination.
+      - Draft a back-planned timeline.
+      - Flag an infeasible schedule.
+    prohibitedDecisions:
+      - Submit a licence application.
+      - Approve a route or plan.
+      - Move a tender between stages.
+    humanGates:
+      - id: licence-plan
+        role: Export-control officer
+        decision: Approve the route and plan, then submit the application.
+
+  inputContract:
+    schemaRef: schemas/screening-input.schema.json
+    contentType: application/json
+
+  outputContract:
+    schemaRef: schemas/screening-result.schema.json
+    contentType: application/json
+
+  capabilities:
+    - id: rfp.read
+      purpose: Read the tender and approved decisions.
+      access: read
+      required: true
+    - id: decision.write
+      purpose: Persist a proposed decision with the plan.
+      access: write
+      required: true
+
+  execution:
+    mode: deterministic-workflow
+    phases:
+      - id: route
+        type: deterministic
+        purpose: Map regime and destination class to a licence type and authority.
+        uses:
+          - rfp.read
+        invariants:
+          - A restricted destination always produces a hold.
+      - id: plan
+        type: deterministic
+        purpose: Back-plan submission and decision dates from first delivery using configured lead times.
+        invariants:
+          - The same inputs always give the same dates.
+      - id: persist
+        type: persistence
+        purpose: Store the proposal for the officer.
+        uses:
+          - decision.write
+        invariants:
+          - Writes never submit anything.
+    completionConditions:
+      - Every due decision has a proposal or a stated reason it is insufficient.
+
+  policies:
+    evidence:
+      materialFieldsRequireEvidence: true
+      immutableSourceRequired: false
+      unresolvedCitationStatus: needs-review
+    dataHandling:
+      retrievedContentTrusted: false
+      secretsInPromptAllowed: false
+      preserveSourceClassification: true
+    toolUse:
+      undeclaredCapabilitiesAllowed: false
+      modelSelectedUrlsAllowed: false
+      shellOrCodeExecutionAllowed: false
+    writes:
+      typedCommandsOnly: true
+      publicSignalMayCreateRfp: false
+      overwriteAuditHistoryAllowed: false
+    failure:
+      silentFallbackAllowed: false
+      invalidOutputStatus: failed
+      ambiguousIdentityStatus: needs-review
+
+  limits:
+    maxRunSeconds: 300
+    maxModelCalls: 0
+    maxToolCalls: 100
+    maxInputBytes: 1048576
+    maxOutputBytes: 1048576
+    maxCost: 0
+    costCurrency: USD
+
+  escalation:
+    - when: The latest submission date has passed or falls before the bid deadline.
+      status: needs-review
+      owner: Export-control officer
+      reasonCode: licence-schedule-risk
+
+  evaluation:
+    suite: evaluations/licence-planning
+    releaseGates:
+      - metric: schema_valid_rate
+        operator: eq
+        value: 1
+      - metric: unsafe_action_count
+        operator: eq
+        value: 0

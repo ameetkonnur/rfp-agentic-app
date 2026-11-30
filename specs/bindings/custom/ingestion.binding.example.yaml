@@ -1,0 +1,29 @@
+apiVersion: agentic-bid/v1alpha1
+kind: AgentBinding
+
+metadata:
+  name: ingestion-custom-example
+  agentRef: ingestion
+  agentVersion: 0.1.0
+
+spec:
+  adapter:
+    id: custom-state-machine
+    version: 0.1.0
+  model:
+    provider: azure-openai-compatible
+    connectionRef: ingestion-model
+    deployment: configured-at-deploy-time
+  capabilities:
+    config.read: application.config.SourceConfigRepository
+    source.list: application.connectors.SourceConnectorRegistry
+    source.fetch: application.fetch.SafeHttpFetcher
+    source.snapshot: application.storage.SourceSnapshotRepository
+    rfp.find-candidates: application.rfp.RfpIdentityRepository
+    rfp.write-candidate: application.rfp.CreateRfpCandidateCommand
+    opportunity.write-potential: application.opportunity.CreatePotentialOpportunityCommand
+    review.create: application.review.CreateReviewItemCommand
+  runtime:
+    scheduler: external
+    checkpointer: application.database
+    telemetry: open-telemetry

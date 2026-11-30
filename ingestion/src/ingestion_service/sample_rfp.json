@@ -1,0 +1,22 @@
+{
+  "sample": true,
+  "sampleNotice": "This is a fictional, unclassified demonstration notice created to test the ingestion workflow. It is not an active NATO procurement and must not be used to prepare or submit a bid.",
+  "externalReference": "NATO-DEMO-2026-SECURE-EDGE-001",
+  "title": "Interoperable Secure Edge Communications Market Consultation (Demo)",
+  "issuingAuthority": "NATO demonstration procurement office",
+  "publishedAt": "2026-10-12T08:00:00Z",
+  "responseDueAt": "2027-01-29T16:00:00Z",
+  "estimatedValue": 24000000,
+  "currency": "EUR",
+  "regions": [
+    "NATO"
+  ],
+  "procurementType": "Request for Information",
+  "summary": "A demonstration market consultation for deployable, interoperable secure edge communications supporting resilient command-and-control operations across NATO member environments. The sample requests information about modular radios, encrypted data transport, network management, training, and sustainment.",
+  "capabilityTags": [
+    "secure communications",
+    "command and control",
+    "network resilience"
+  ],
+  "provenanceUrl": "https://www.nato.int/en/work-with-us/business-and-project-opportunities/procurement-opportunities"
+}

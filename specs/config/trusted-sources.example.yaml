@@ -1,0 +1,127 @@
+version: 1
+
+defaults:
+  enabled: false
+  schedule:
+    type: recurring
+    cron: "17 */4 * * *"
+    timeZone: UTC
+    jitterMinutes: 12
+  limits:
+    requestsPerMinute: 10
+    maxConcurrentRequests: 2
+    maxPagesPerRun: 250
+    maxBytesPerDocument: 10485760
+    maxAttachmentsPerItem: 20
+    maxRunMinutes: 30
+  failurePolicy:
+    retries: 2
+    disableAfterConsecutiveFailures: 5
+  crawlPolicy:
+    obeyRobotsTxt: true
+    maxDepth: 1
+    followExternalLinks: false
+
+sources:
+  - id: official-tender-api-example
+    displayName: Official tender API example
+    owner: Procurement intelligence
+    enabled: false
+    sourceType: api
+    trustTier: authoritative
+    permittedAction: create_rfp_candidate
+    baseUrl: https://procurement.example.gov
+    allowedHosts:
+      - procurement.example.gov
+    allowedPathPrefixes:
+      - /api/notices
+    authentication:
+      type: managedConnection
+      reference: tender-api-connection
+    cursor:
+      type: modifiedSince
+      overlapHours: 168
+    content:
+      locales:
+        - en
+      allowedMimeTypes:
+        - application/json
+        - application/pdf
+      parserProfile: official-api-v1
+    legal:
+      termsReviewed: false
+      robotsReviewed: false
+      reviewOwner: Legal and procurement
+      reviewExpiresAt: 2027-01-31
+    relevance:
+      markets:
+        - EU
+        - NATO
+      capabilityTags:
+        - sensors
+        - secure-communications
+        - unmanned-systems
+
+  - id: official-tender-html-example
+    displayName: Official tender HTML example
+    owner: Procurement intelligence
+    enabled: false
+    sourceType: html
+    trustTier: authoritative
+    permittedAction: review_only
+    baseUrl: https://tenders.example.org
+    allowedHosts:
+      - tenders.example.org
+    allowedPathPrefixes:
+      - /notices/
+      - /attachments/
+    cursor:
+      type: contentHash
+      overlapHours: 168
+    content:
+      locales:
+        - en
+        - sv
+      allowedMimeTypes:
+        - text/html
+        - application/pdf
+      parserProfile: tender-html-v1
+    legal:
+      termsReviewed: false
+      robotsReviewed: false
+      reviewOwner: Legal and procurement
+      reviewExpiresAt: 2027-01-31
+    schedule:
+      type: recurring
+      cron: "41 */4 * * *"
+      timeZone: UTC
+      jitterMinutes: 12
+
+publicWebDiscovery:
+  enabled: false
+  trustTier: discovery_signal
+  permittedAction: create_potential_opportunity
+  schedule:
+    type: recurring
+    cron: "23 5,17 * * *"
+    timeZone: UTC
+    jitterMinutes: 20
+  queryPolicy:
+    approvedMarkets:
+      - EU
+      - NATO
+      - Nordics
+    approvedCapabilityTags:
+      - sensors
+      - secure-communications
+      - unmanned-systems
+    prohibitedTerms:
+      - confidential project names
+      - customer personal data
+    maxQueriesPerRun: 30
+    maxResultsPerQuery: 10
+  retention:
+    leadExpiryDays: 90
+  promotion:
+    requireAuthoritativeSource: true
+    allowAutomaticRfpCreation: false

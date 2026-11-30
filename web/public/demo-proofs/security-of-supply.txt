@@ -1,0 +1,8 @@
+SIMULATED PROOF - NOT A REAL SUPPLY COMMITMENT
+
+Fictional continuity statement, reference SIM-SUPPLY-001.
+The demonstration supplier has a fictional second source, spare-parts inventory,
+configuration records and an obsolescence review for the three listed components.
+An interruption would be escalated to the demo bid director within two working days.
+
+This statement is demonstration data, not a contractual or verified assurance.

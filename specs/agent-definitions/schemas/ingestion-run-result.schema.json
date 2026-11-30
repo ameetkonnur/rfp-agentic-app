@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/ingestion-run-result-v1.json",
+  "title": "Ingestion run result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "runId",
+    "agentId",
+    "agentVersion",
+    "status",
+    "sourceId",
+    "items",
+    "metrics"
+  ],
+  "properties": {
+    "runId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "agentId": {
+      "const": "ingestion"
+    },
+    "agentVersion": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "blocked",
+        "needs-review",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "sourceId": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/itemResult"
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discovered",
+        "created",
+        "updated",
+        "duplicates",
+        "reviewRequired",
+        "autoIntakeRecommended",
+        "excludedIrrelevant",
+        "failed"
+      ],
+      "properties": {
+        "discovered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "created": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "updated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reviewRequired": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "autoIntakeRecommended": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excludedIrrelevant": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "aiReviewed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pendingAi": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "nextCursor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "sourceVersionId",
+        "locator"
+      ],
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "sourceVersionId": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "value": {}
+      }
+    },
+    "itemResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceVersionId",
+        "disposition",
+        "confidence",
+        "evidence"
+      ],
+      "properties": {
+        "sourceVersionId": {
+          "type": "string"
+        },
+        "disposition": {
+          "enum": [
+            "create_rfp_candidate",
+            "update_rfp_candidate",
+            "create_potential_opportunity",
+            "duplicate",
+            "amendment",
+            "irrelevant",
+            "needs_review",
+            "quarantined",
+            "failed"
+          ]
+        },
+        "recordId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "candidate": {
+          "$ref": "#/$defs/candidate"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "triage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["route", "reason"],
+          "properties": {
+            "route": {"enum": ["intake", "needs-review", "excluded", "pending-ai"]},
+            "reason": {"type": "string"}
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "externalReference",
+        "title",
+        "issuingAuthority",
+        "responseDueAt",
+        "summary"
+      ],
+      "properties": {
+        "externalReference": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "issuingAuthority": {
+          "type": "string"
+        },
+        "responseDueAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

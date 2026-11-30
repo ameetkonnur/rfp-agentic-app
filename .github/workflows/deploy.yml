@@ -1,0 +1,62 @@
+name: Deploy to Azure
+
+# Manual trigger only: a human starts every deployment. The `production`
+# environment is restricted to the main branch, so Azure OIDC tokens are only
+# issued for runs on main.
+# Repository variables: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID,
+# RESOURCE_GROUP, ACR_NAME and APP_NAME (from your own deployment).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  RESOURCE_GROUP: ${{ vars.RESOURCE_GROUP }}
+  ACR_NAME: ${{ vars.ACR_NAME }}
+  APP_NAME: ${{ vars.APP_NAME }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Build image in ACR
+        run: |
+          az acr build \
+            --registry "$ACR_NAME" \
+            --image "agentic-bid-ingestion:${GITHUB_SHA}" \
+            --file ingestion/Dockerfile \
+            .
+
+      - name: Update Container App
+        run: |
+          az containerapp update \
+            --resource-group "$RESOURCE_GROUP" \
+            --name "$APP_NAME" \
+            --image "${ACR_NAME}.azurecr.io/agentic-bid-ingestion:${GITHUB_SHA}" \
+            --output none
+
+      - name: Verify health
+        run: |
+          fqdn=$(az containerapp show -g "$RESOURCE_GROUP" -n "$APP_NAME" \
+            --query properties.configuration.ingress.fqdn -o tsv)
+          for i in $(seq 1 12); do
+            if curl -fsS "https://${fqdn}/healthz"; then exit 0; fi
+            sleep 10
+          done
+          echo "Health check failed" >&2
+          exit 1

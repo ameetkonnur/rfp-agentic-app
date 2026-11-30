@@ -1,0 +1,7 @@
+.git
+**/node_modules
+web/dist
+ingestion/.venv
+**/__pycache__
+ingestion/data
+*.pdf

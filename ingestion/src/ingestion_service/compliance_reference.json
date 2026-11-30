@@ -1,0 +1,119 @@
+{
+  "asOf": "2026-10-30",
+  "note": "Configured snapshot for planning and screening. Not an authoritative source: the Export-Control Officer must check current Council measures, the consolidated sanctions list and national lists before approving.",
+  "euMembers": {
+    "AT": "Austria", "BE": "Belgium", "BG": "Bulgaria", "HR": "Croatia", "CY": "Cyprus", "CZ": "Czechia",
+    "DK": "Denmark", "EE": "Estonia", "FI": "Finland", "FR": "France", "DE": "Germany", "GR": "Greece",
+    "HU": "Hungary", "IE": "Ireland", "IT": "Italy", "LV": "Latvia", "LT": "Lithuania", "LU": "Luxembourg",
+    "MT": "Malta", "NL": "Netherlands", "PL": "Poland", "PT": "Portugal", "RO": "Romania", "SK": "Slovakia",
+    "SI": "Slovenia", "ES": "Spain", "SE": "Sweden"
+  },
+  "otherCountries": {"AU": "Australia", "CA": "Canada", "CH": "Switzerland", "GB": "United Kingdom", "IL": "Israel", "IN": "India", "IS": "Iceland", "JP": "Japan", "KR": "South Korea", "NO": "Norway", "SA": "Saudi Arabia", "TR": "Turkey", "UA": "Ukraine", "AE": "United Arab Emirates", "US": "United States"},
+  "originEligible": ["IS", "LI", "NO", "UA"],
+  "restrictedCountries": {
+    "BY": "Belarus", "CF": "Central African Republic", "CD": "Democratic Republic of the Congo",
+    "CN": "China", "IR": "Iran", "KP": "North Korea", "LY": "Libya", "MM": "Myanmar", "RU": "Russia",
+    "SD": "Sudan", "SO": "Somalia", "SS": "South Sudan", "SY": "Syria", "VE": "Venezuela",
+    "YE": "Yemen", "ZW": "Zimbabwe"
+  },
+  "sanctionsWatchlist": [],
+  "leadTimes": {
+    "basis": "Planning assumptions in calendar days, not an authority service level. Replace with the authority's current guidance.",
+    "bufferDays": 14,
+    "euGeneralTransfer": 10,
+    "euIndividualTransfer": 45,
+    "exportIndividual": 60,
+    "dualUseAuthorisation": 45,
+    "none": 0
+  },
+  "laws": [
+    {"id": "dual-use", "level": "EU", "match": ["2021/821"], "name": "Regulation (EU) 2021/821: dual-use export control",
+     "summary": "Controls the export of items that have both civil and military uses (Annex I).",
+     "conditions": [
+       "Items in Annex I need an authorisation to leave the EU (individual, global, general or large-project).",
+       "Catch-all (Art. 4): an item that is not listed can still need authorisation, for example for a military end use in an embargoed country.",
+       "Some Annex IV items need authorisation even when they move inside the EU (Art. 11).",
+       "Keep records of dual-use exports for at least five years."]},
+    {"id": "arms-export", "level": "EU", "match": ["2008/944", "Common Military List", "arms embargoes"],
+     "name": "Common Position 2008/944/CFSP, Common Military List and arms embargoes",
+     "summary": "Sets the list of military equipment and the criteria used to approve or refuse arms exports.",
+     "conditions": [
+       "Equipment on the Common Military List is military equipment and needs an export licence.",
+       "Each licence is judged against eight criteria, such as human rights, regional peace and the risk of diversion.",
+       "Where an arms embargo applies there is no licence route: the officer must decide."]},
+    {"id": "transfers", "level": "EU", "match": ["2009/43"], "name": "Directive 2009/43/EC: defence transfers inside the EU",
+     "summary": "Rules for moving defence products from one EU country to another.",
+     "conditions": [
+       "A transfer needs a licence from the sender's national authority: general, global or individual.",
+       "A general licence can be used when the receiver is a certified company, which shortens the time.",
+       "The licence can set conditions, such as no re-export without consent."]},
+    {"id": "procurement", "level": "EU", "match": ["2009/81"], "name": "Directive 2009/81/EC: defence and security procurement",
+     "summary": "Sets how EU buyers run defence tenders and what they may ask of bidders.",
+     "conditions": [
+       "A bidder must show it can protect classified information, usually with a facility and staff security clearance.",
+       "A bidder must show security of supply: supply in a crisis, extra capacity and long-term support.",
+       "The buyer can set rules for subcontractors and can check them.",
+       "A buyer can exclude a bidder it does not trust for security reasons."]},
+    {"id": "sanctions", "level": "EU", "match": ["restrictive measures"], "name": "EU restrictive measures (sanctions)",
+     "summary": "Bans dealings with listed people and companies, and with some countries.",
+     "conditions": [
+       "No money or goods may be made available to a listed person or company, or to one they own or control.",
+       "Some countries have trade bans or arms embargoes.",
+       "A name match is a reason to review, not a final finding. Check the current consolidated list."]},
+    {"id": "origin", "level": "EU", "match": ["EDIP"], "name": "EDIP / SAFE: origin rules for EU defence funding",
+     "summary": "EU defence funding can limit where parts and suppliers come from.",
+     "conditions": [
+       "Suppliers outside the EU and the allowed partner countries may not qualify.",
+       "The exact origin limit depends on the call. Confirm it in the tender."]},
+    {"id": "military-act", "level": "Sweden", "match": ["1992:1300"], "name": "Swedish Military Equipment Act (1992:1300)",
+     "summary": "Swedish law that controls making and exporting military equipment.",
+     "conditions": [
+       "Export of military equipment needs a licence from the Inspectorate of Strategic Products (ISP).",
+       "ISP judges each application against the EU Common Position criteria.",
+       "The licence can carry conditions, such as an end-use statement."]},
+    {"id": "protective-security", "level": "Sweden", "match": ["2018:585"], "name": "Swedish Protective Security Act (2018:585)",
+     "summary": "Swedish law on protecting security-sensitive work and information.",
+     "conditions": [
+       "Security-sensitive work can need a security protection agreement with the buyer.",
+       "Staff who handle classified information need a security clearance.",
+       "The bidder must have its own security checks in place."]},
+    {"id": "offset", "level": "National", "match": ["offset"], "name": "Offset / industrial participation",
+     "summary": "Some buyers ask the supplier to give work or investment back to the buyer's country.",
+     "conditions": [
+       "The buyer sets the size, timing and penalties in the tender. Read the offset section of the ITT.",
+       "Offset promises are binding once the contract is signed."]},
+    {"id": "gdpr", "level": "EU", "match": ["GDPR"], "name": "GDPR (EU) 2016/679: personal data",
+     "summary": "Rules for handling personal data.",
+     "conditions": [
+       "Personal data needs a legal basis and proper security.",
+       "Suppliers that handle personal data need a data processing agreement.",
+       "A personal data breach must be reported within 72 hours."]},
+    {"id": "nis2", "level": "EU", "match": ["NIS2"], "name": "NIS2 Directive (EU) 2022/2555: cyber security",
+     "summary": "Cyber security duties for important and essential companies.",
+     "conditions": [
+       "Cyber risks must be managed, including the risk from suppliers.",
+       "A serious incident must be reported: an early warning within 24 hours."]}
+  ],
+  "controlLists": {
+    "dual-use": {
+      "name": "EU Dual-Use Regulation (EU) 2021/821, Annex I",
+      "categories": {
+        "0": "Nuclear materials, facilities and equipment", "1": "Special materials and related equipment",
+        "2": "Materials processing", "3": "Electronics", "4": "Computers",
+        "5": "Telecommunications (Part 1) and information security (Part 2)", "6": "Sensors and lasers",
+        "7": "Navigation and avionics", "8": "Marine", "9": "Aerospace and propulsion"
+      }
+    },
+    "military": {
+      "name": "EU Common Military List (Council Common Position 2008/944/CFSP), implemented in Sweden by the Military Equipment Act (1992:1300)",
+      "categories": {
+        "ML1": "Smooth-bore weapons and small arms", "ML4": "Bombs, torpedoes, rockets, missiles and countermeasures",
+        "ML5": "Fire control, surveillance, warning and target-acquisition systems",
+        "ML6": "Ground vehicles", "ML9": "Vessels of war", "ML10": "Aircraft and unmanned aerial vehicles",
+        "ML11": "Electronic equipment not elsewhere specified", "ML13": "Armoured or protective equipment",
+        "ML15": "Imaging or countermeasure equipment", "ML17": "Miscellaneous equipment",
+        "ML21": "Software", "ML22": "Technology"
+      }
+    }
+  }
+}

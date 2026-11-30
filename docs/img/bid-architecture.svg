@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+<title id="title">Agentic Bid Compliance: demo and proposed production</title>
+<desc id="desc">The portal links sources, reviewers, SQL and agents. Layer 3 and 4 AI needs global permission and tender opt-in. A separate proposed gateway routes approved requests to cloud, local or an accredited enclave.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#667085"/></marker></defs>
+<rect width="1000" height="760" rx="18" fill="#fff"/><path d="M40 405H960" stroke="#D0D5DD"/>
+<path d="M295 176L350 176" fill="none" stroke="#667085" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M650 176L705 176" fill="none" stroke="#667085" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M410 226L250 276" fill="none" stroke="#667085" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M500 226L500 276" fill="none" stroke="#667085" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M650 332L705 332" fill="none" stroke="#667085" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M175 522L175 562" fill="none" stroke="#667085" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M500 522L500 562" fill="none" stroke="#667085" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M825 522L825 562" fill="none" stroke="#667085" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="126" width="255" height="100" rx="14" fill="#CFE4FA" stroke="#0078D4"/>
+<text x="58" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" fill="#101828">Sources</text>
+<text x="58" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">TED / OCDS / notice URL</text>
+<text x="58" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">Demo documents</text>
+<rect x="350" y="126" width="300" height="100" rx="14" fill="#DFF6DD" stroke="#107C10"/>
+<text x="368" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" fill="#101828">Bid portal</text>
+<text x="368" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">React + FastAPI</text>
+<text x="368" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">Decisions, layer policy, audit</text>
+<rect x="705" y="126" width="255" height="100" rx="14" fill="#E8DAEF" stroke="#5C2D91"/>
+<text x="723" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" fill="#101828">Reviewers</text>
+<text x="723" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">Bid director / export officer</text>
+<text x="723" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">Review, approve, advance</text>
+<rect x="40" y="276" width="255" height="112" rx="14" fill="#F3F2F1" stroke="#495057"/>
+<text x="58" y="309" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" fill="#101828">State and evidence</text>
+<text x="58" y="333" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">PostgreSQL / local SQLite</text>
+<text x="58" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">Results, history and usage</text>
+<rect x="350" y="276" width="300" height="112" rx="14" fill="#DFF6DD" stroke="#107C10"/>
+<text x="368" y="309" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" fill="#101828">Agent execution</text>
+<text x="368" y="333" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">In-process or remote HTTP</text>
+<text x="368" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">YAML spec + host adapter</text>
+<rect x="705" y="276" width="255" height="112" rx="14" fill="#E8DAEF" stroke="#5C2D91"/>
+<text x="723" y="309" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" fill="#101828">Inference</text>
+<text x="723" y="333" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">Foundry / Azure OpenAI</text>
+<text x="723" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">L3/L4: global + tender opt-in</text>
+<rect x="40" y="562" width="270" height="115" rx="14" fill="#CFE4FA" stroke="#0078D4"/>
+<text x="58" y="595" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" fill="#101828">Cloud</text>
+<text x="58" y="619" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">Public and approved inputs</text>
+<text x="58" y="641" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">Approved regional / EU models</text>
+<rect x="365" y="562" width="270" height="115" rx="14" fill="#DFF6DD" stroke="#107C10"/>
+<text x="383" y="595" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" fill="#101828">Azure Local</text>
+<text x="383" y="619" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">Controlled data, if authorised</text>
+<text x="383" y="641" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">Local storage and inference</text>
+<rect x="690" y="562" width="270" height="115" rx="14" fill="#FFF4CE" stroke="#F7630C"/>
+<text x="708" y="595" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" fill="#101828">Accredited enclave</text>
+<text x="708" y="619" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">Classified originals stay inside</text>
+<text x="708" y="641" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#101828">Approved local AI and review</text>
+<text x="40" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#101828">01  /  WORKING DEMO</text>
+<text x="40" y="85" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#101828">Agents prepare; reviewers decide. The app owns the tender record.</text>
+<text x="40" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#101828">02  /  PROPOSED PRODUCTION  -  NOT IMPLEMENTED</text>
+<text x="40" y="504" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#101828">Policy gateway: route by the most sensitive input; unknown classification never goes to cloud.</text>
+<text x="40" y="731" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#101828">Demo role selector is not authentication. The cloud demo is for public or synthetic data only.</text>
+</svg>

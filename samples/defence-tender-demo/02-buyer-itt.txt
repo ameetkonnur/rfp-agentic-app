@@ -1,0 +1,64 @@
+FICTIONAL DEMO - UNCLASSIFIED TEST DATA - NOT A REAL TENDER
+
+INVITATION TO TENDER: TRAINING AND LOGISTICS SUPPORT WORKSTATIONS
+Reference: FDLA-2026-042
+Buyer: Fictional Defence Logistics Agency (FDLA)
+Response deadline: 31 March 2027 at 16:00 local time in Sweden
+Estimated value: SEK 8,000,000 excluding VAT
+First delivery: 1 September 2027; contract term: 24 months from award
+
+1. Background and scope
+The buyer invites offers for an indoor classroom used to train personnel in
+routine inventory administration using synthetic data. The solution is not to
+connect to an operational defence network. Supply, setup, training, warranty
+and support are in scope. All names, dates, terms and requirements are fictional.
+
+2. Mandatory requirements
+R01. The supplier shall provide 20 student workstations, two instructor
+workstations and four spare devices.
+R02. Each workstation shall include a display, keyboard, pointing device and
+power adapter suitable for use in Sweden.
+R03. The supplier shall install a training inventory application containing
+synthetic data only; the classroom must operate without an internet connection.
+R04. The supplier shall deliver the first complete classroom by 1 September 2027.
+R05. The supplier shall deliver a two-day training course for up to 16 users.
+R06. The supplier shall provide a warranty and support for 24 months from acceptance.
+R07. For a service request submitted on a Swedish business day, the supplier
+shall provide an initial response within two business days.
+R08. The supplier shall provide a list of products, countries of origin,
+suppliers and ultimate owners, and identify proposed subcontractors.
+R09. The supplier shall provide a security-of-supply plan describing replacement
+parts availability and a named escalation function for service interruptions.
+R10. The supplier shall document any applicable export or re-export restrictions
+and identify approvals that must be obtained before delivery, or explain why
+none apply. The buyer does not grant those approvals.
+R11. The supplier shall provide an itemised price in SEK excluding VAT and
+describe any assumptions, exclusions and optional items separately.
+R12. The supplier shall demonstrate the requirements at acceptance and supply
+an acceptance checklist mapping each requirement to supporting evidence.
+R13. The supplier shall describe how personal data, if any, is minimised and
+handled in accordance with applicable data-protection obligations.
+R14. Personnel entering the buyer's site shall satisfy the buyer's site-access
+process before attendance; approval is not assumed by this invitation.
+
+3. Indicative commercial conditions
+The price shall identify equipment, setup, training, warranty and support.
+Payment is proposed after acceptance of each agreed milestone. The draft
+contract proposes a reasonable liability cap and a right to remedy defects;
+both remain subject to negotiation. The bidder shall identify exceptions.
+No ownership, intellectual-property, security or liability terms are agreed
+merely by using this demo.
+
+4. Response and evaluation
+Submit a requirements response, product and supplier list, delivery schedule,
+support plan, price and draft exceptions. Mark each mandatory requirement as
+met, not met or subject to clarification, with supporting evidence. The
+fictional evaluation considers technical fit (40%), delivery and support (30%)
+and total cost (30%), after eligibility and mandatory requirements are checked.
+
+5. Dependencies and limits
+The fictional technical annex adds acceptance details. A separate fictional
+brief represents information that would be handled outside this portal. No
+actual restricted material or security marking is present in this sample.
+Any site access, clearances or export decisions require review by the relevant
+responsible people and authorities; no outcome is guaranteed by this document.

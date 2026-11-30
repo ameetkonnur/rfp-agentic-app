@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/ingestion-run-input-v1.json",
+  "title": "Ingestion run input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "runId",
+    "sourceId",
+    "configurationVersion",
+    "trigger"
+  ],
+  "properties": {
+    "runId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "sourceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "configurationVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trigger": {
+      "enum": [
+        "scheduled",
+        "manual",
+        "reconciliation"
+      ]
+    },
+    "cursor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requestedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlationId": {
+      "type": "string"
+    }
+  }
+}

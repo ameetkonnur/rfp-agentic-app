@@ -1,0 +1,53 @@
+# One record per agent: its identity and the facts an AI governance process needs.
+# Governance tooling (policy, risk review, access reviews) reads this file or GET /api/agents/registry.
+# `identity.type`: foundry-agent-id = Entra Agent ID created by Foundry hosting; managed-identity = Azure
+# managed identity of the Container App (Entra Agent ID blueprint planned: see docs/adr-0003-agent-identity-governance.md).
+# The IDs below are placeholders: fill them in from your own deployment.
+defaults:
+  sponsor: Bid management
+  dataClassification: confidential
+  humanOversight: advisory-only
+  model: gpt-4.1-mini
+  governance:
+    status: not-assessed
+    framework: [EU AI Act, ISO/IEC 42001]
+    evidence: []
+
+agents:
+  ingestion:
+    agentId: agt-ingestion
+    riskTier: medium
+    host: foundry
+    identity: {type: foundry-agent-id, objectId: "<entra-object-id>", blueprintClientId: "<blueprint-client-id>", foundryAgentGuid: "<foundry-agent-guid>"}
+  screening:
+    agentId: agt-screening
+    riskTier: medium
+    host: foundry
+    identity: {type: foundry-agent-id, objectId: "<entra-object-id>", blueprintClientId: "<blueprint-client-id>", foundryAgentGuid: "<foundry-agent-guid>"}
+  backtest:
+    agentId: agt-backtest
+    riskTier: low
+    host: container-app
+    identity: {type: managed-identity, objectId: "<entra-object-id>"}
+  export-classification:
+    agentId: agt-export-classification
+    riskTier: high
+    host: container-app
+    identity: {type: managed-identity, objectId: "<entra-object-id>"}
+  licence-planning:
+    agentId: agt-licence-planning
+    riskTier: high
+    model: none (deterministic)
+    host: container-app
+    identity: {type: managed-identity, objectId: "<entra-object-id>"}
+  proposal-compliance:
+    agentId: agt-proposal-compliance
+    riskTier: high
+    host: container-app
+    identity: {type: managed-identity, objectId: "<entra-object-id>"}
+  supplier-screening:
+    agentId: agt-supplier-screening
+    riskTier: high
+    model: none (deterministic)
+    host: container-app
+    identity: {type: managed-identity, objectId: "<entra-object-id>"}

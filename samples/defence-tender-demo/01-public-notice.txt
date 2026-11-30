@@ -1,0 +1,31 @@
+FICTIONAL DEMO - UNCLASSIFIED TEST DATA - NOT A REAL NOTICE
+
+Notice reference: FDLA-2026-042
+Buyer: Fictional Defence Logistics Agency (FDLA)
+Title: Training and Logistics Support Workstations
+Procurement framework: Fictional Defence Procurement Framework
+Place of performance: Sweden (SE)
+Publication date: 19 November 2026
+Deadline for offers: 31 March 2027 at 16:00 local time in Sweden
+Estimated contract value: SEK 8,000,000 excluding VAT
+Contract duration: 24 months from award, with no automatic extension
+Target award: 30 June 2027
+First delivery: 1 September 2027
+
+The fictional buyer seeks commercial, non-operational workstations and related
+training for an indoor logistics training classroom. The purchase is for routine
+stock-management exercises using synthetic data, not for operational military
+networks, weapons, targeting or surveillance.
+
+The buyer expects 20 student workstations, two instructor workstations, four
+spare devices, delivery, setup, training and 24 months of support. Suppliers
+should review the separate fictional invitation and its numbered requirements.
+
+Offers should include a technical response, price breakdown, delivery schedule,
+supplier and ownership details, and a description of proposed subcontractors.
+The buyer may request clarification. Access to buyer sites is subject to the
+buyer's normal site-access process. This sample makes no claim that any person
+or facility has a clearance or that any export authorisation is in place.
+
+Contact and submission instructions are intentionally omitted: this notice is
+not open for bids. Do not submit a real offer against this reference.

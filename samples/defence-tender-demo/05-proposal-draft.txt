@@ -1,0 +1,38 @@
+FICTIONAL DEMO - UNCLASSIFIED TEST DATA - DRAFT, NOT A SUBMISSION
+Response to FDLA-2026-042
+Fictional bidder: Northstar Training Systems AB (invented)
+
+Scope and response
+R01: We propose 20 student workstations, two instructor workstations and four
+spare devices. R02: Each includes a display, keyboard, pointing device and power
+adapter suitable for Sweden. R03: The training inventory application uses
+synthetic data and operates without an internet connection.
+R04: We propose delivery of the first classroom by 1 September 2027, subject to
+award by 30 June 2027. R05: We propose a two-day training course for up to 16
+users. R06: We propose a 24-month warranty and support from acceptance.
+
+R07: Support response time is not yet committed. The support manager must
+confirm whether the two-business-day requirement can be met before approval.
+R08: The draft product and supplier list is in the demo bid inputs. The proposed
+subcontractor and ultimate owner must be verified before an offer is approved.
+R09: A draft security-of-supply plan will identify replacement parts and an
+escalation function. R10: Export and re-export status is not established; an
+authorised reviewer must decide what applies before any delivery.
+
+R11: Illustrative price breakdown excluding VAT: equipment SEK 5,400,000;
+setup SEK 700,000; training SEK 300,000; support SEK 1,600,000. Total SEK
+8,000,000. R12: We propose an acceptance checklist and an offline dataset
+restoration demonstration. R13: The classroom uses synthetic data; any personal
+data handling remains subject to review. R14: Site access will be requested and
+must be approved by the buyer before attendance.
+
+Annex response: The proposed devices have 16 GB memory and 512 GB storage,
+operate on Swedish mains power and support the offline training application.
+We propose two dataset backup devices, a restoration demonstration, unique
+asset labels and four spare devices. The support desk and warranty start dates
+are to be recorded in the acceptance checklist.
+
+Open items: support response time, subcontractor and ownership confirmation,
+replacement parts evidence, export review, site access and contract terms.
+This draft deliberately leaves gaps; it is not evidence that any approval,
+certificate, licence or capability exists.

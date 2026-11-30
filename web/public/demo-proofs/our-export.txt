@@ -1,0 +1,10 @@
+SIMULATED PROOF - NOT A REAL EXPORT OR TRANSFER AUTHORISATION
+
+Licence holder: our fictional bidding company, not a component supplier.
+Scope: the simulated component configuration and destination named in the portal.
+Origin: Sweden. End user: the fictional emergency services named on the tender.
+Reference: SIM-OUR-EXPORT-PERMISSION.
+
+This example shows our final-delivery permission separately from a supplier's
+permission to send its component to our assembly site. Neither is the same as a
+general company permission. No real goods may be exported using this document.

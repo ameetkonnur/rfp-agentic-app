@@ -1,0 +1,8 @@
+*.protected-backup.pptx
+ingestion/.venv/
+ingestion/data/
+__pycache__/
+.pytest_cache/
+
+web/node_modules/
+web/dist/

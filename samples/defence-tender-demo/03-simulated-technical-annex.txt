@@ -1,0 +1,22 @@
+FICTIONAL DEMO - UNCLASSIFIED TEST DATA - SIMULATED ANNEX
+Reference: FDLA-2026-042 / Annex A
+
+This annex is synthetic and contains no controlled or operational information.
+Its requirements are illustrative, not real defence standards or legal rules.
+
+A01. Each workstation shall have at least 16 GB of memory and 512 GB of storage.
+A02. Each workstation shall operate using a standard Swedish mains power supply.
+A03. The training application shall be usable without an internet connection.
+A04. The supplier shall provide a backup of the synthetic training dataset on
+two removable devices at handover.
+A05. The supplier shall demonstrate restoration of the training dataset during
+acceptance and provide a written test result.
+A06. The supplier shall provide four spare devices and identify their warranty
+start date in the acceptance checklist.
+A07. The supplier shall label each item with the fictional contract reference
+and a unique asset identifier.
+A08. The supplier shall provide a 24-month support plan and identify a service
+desk and escalation function; no real contact details are required in this demo.
+
+The buyer will review the demonstration and acceptance checklist. A test failure
+must be recorded with a proposed correction and re-test date.

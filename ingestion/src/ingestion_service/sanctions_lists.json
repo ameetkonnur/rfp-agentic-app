@@ -1,0 +1,25 @@
+{
+  "_help": "One entry per list. Add a list by adding an entry; no code change. format: eu-csv | csv | json. For csv/json set nameField (and optionally referenceField, programmeField, typeField, dateField). For json inside an object set path (for example 'results.items'). Private APIs: set apiKeyEnv to the NAME of an environment variable that holds the key, and apiKeyHeader (default Authorization). URLs must be https. Set enabled to false to switch a list off.",
+  "lists": [
+    {
+      "id": "eu",
+      "label": "EU consolidated financial sanctions list",
+      "format": "eu-csv",
+      "url": "https://webgate.ec.europa.eu/fsd/fsf/public/files/csvFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw",
+      "enabled": true
+    },
+    {
+      "id": "example-national",
+      "label": "Example national list (replace the URL, then enable)",
+      "format": "json",
+      "url": "https://example.invalid/sanctions.json",
+      "path": "entries",
+      "nameField": "name",
+      "referenceField": "id",
+      "programmeField": "regime",
+      "apiKeyEnv": "EXAMPLE_SANCTIONS_API_KEY",
+      "apiKeyHeader": "Authorization",
+      "enabled": false
+    }
+  ]
+}

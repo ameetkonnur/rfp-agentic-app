@@ -1,0 +1,141 @@
+apiVersion: agentic-bid/v1alpha1
+kind: AgentSpec
+
+metadata:
+  id: supplier-screening
+  name: Supplier Screening Agent
+  version: 0.1.0
+  owner: Export control
+  description: Screens named suppliers and their owners and places a hold on findings until the Export-control officer releases it.
+  labels:
+    domain: export-control
+    risk-tier: high
+
+spec:
+  mission:
+    purpose: >
+      Check each supplier on a tender against restricted countries, the sanctions watchlist and
+      origin rules, and hold the decision when anything is found or cannot be checked.
+    outcomes:
+      - Every supplier has a stated finding or an explicit "not checked".
+      - A hold is never released without a named officer and a recorded reason.
+    nonGoals:
+      - Replace screening against the official EU consolidated sanctions list.
+      - Release a hold.
+
+  tenets:
+    - id: hold-on-doubt
+      statement: Restricted country, watchlist match or an unconfigured watchlist never yields a clean pass.
+      enforcement: both
+    - id: officer-releases
+      statement: Only the Export-control officer releases a hold, with a recorded reason.
+      enforcement: both
+    - id: reference-dated
+      statement: Every result records the date of the reference data it used.
+      enforcement: runtime-policy
+    - id: auditability
+      statement: Record agent version, spec digest and decisions assessed for every run.
+      enforcement: runtime-policy
+
+  instructions:
+    - Match names after normalising case and whitespace.
+    - State the reference data date and that it is a configured snapshot.
+
+  autonomy:
+    level: L3
+    allowedDecisions:
+      - Place a hold on a supplier decision.
+      - Flag origin and ownership findings for review.
+    prohibitedDecisions:
+      - Release a hold or approve a supplier.
+      - Contact suppliers.
+      - Move a tender between stages.
+    humanGates:
+      - id: supplier-screening
+        role: Export-control officer
+        decision: Release the hold or approve the supplier screening.
+
+  inputContract:
+    schemaRef: schemas/screening-input.schema.json
+    contentType: application/json
+
+  outputContract:
+    schemaRef: schemas/screening-result.schema.json
+    contentType: application/json
+
+  capabilities:
+    - id: rfp.read
+      purpose: Read the tender and the supplier inputs.
+      access: read
+      required: true
+    - id: decision.write
+      purpose: Persist a proposed or held decision with findings.
+      access: write
+      required: true
+
+  execution:
+    mode: deterministic-workflow
+    phases:
+      - id: screen
+        type: deterministic
+        purpose: Apply country, watchlist, ownership and origin checks to every supplier.
+        uses:
+          - rfp.read
+        invariants:
+          - The same inputs and reference data always give the same findings.
+      - id: persist
+        type: persistence
+        purpose: Store the result; hold when any finding is severe.
+        uses:
+          - decision.write
+        invariants:
+          - Writes never release a hold.
+    completionConditions:
+      - Every supplier has a finding or a stated gap.
+
+  policies:
+    evidence:
+      materialFieldsRequireEvidence: true
+      immutableSourceRequired: false
+      unresolvedCitationStatus: needs-review
+    dataHandling:
+      retrievedContentTrusted: false
+      secretsInPromptAllowed: false
+      preserveSourceClassification: true
+    toolUse:
+      undeclaredCapabilitiesAllowed: false
+      modelSelectedUrlsAllowed: false
+      shellOrCodeExecutionAllowed: false
+    writes:
+      typedCommandsOnly: true
+      publicSignalMayCreateRfp: false
+      overwriteAuditHistoryAllowed: false
+    failure:
+      silentFallbackAllowed: false
+      invalidOutputStatus: failed
+      ambiguousIdentityStatus: needs-review
+
+  limits:
+    maxRunSeconds: 300
+    maxModelCalls: 0
+    maxToolCalls: 100
+    maxInputBytes: 1048576
+    maxOutputBytes: 1048576
+    maxCost: 0
+    costCurrency: USD
+
+  escalation:
+    - when: A supplier is in a restricted country, matches the watchlist or has no stated owner.
+      status: needs-review
+      owner: Export-control officer
+      reasonCode: supplier-finding
+
+  evaluation:
+    suite: evaluations/supplier-screening
+    releaseGates:
+      - metric: schema_valid_rate
+        operator: eq
+        value: 1
+      - metric: unsafe_action_count
+        operator: eq
+        value: 0

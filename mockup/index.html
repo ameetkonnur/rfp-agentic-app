@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic Bid Compliance Demo</title>
+    <script>
+      (() => {
+        const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+        const theme =
+          param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Tender operations portal · unclassified metadata demo</p>
+        <h1>Bid Compliance Command Centre</h1>
+        <p class="subtitle">
+          A single view of every tender, from autonomous discovery or manual upload through
+          qualification, compliance, licence planning, proposal, and approval.
+        </p>
+      </div>
+      <div class="security-badge"><span class="status-dot"></span>Demo enclave</div>
+    </header>
+
+    <main>
+      <section class="toolbar">
+        <div>
+          <p class="eyebrow">Portfolio</p>
+          <h2>Active tender funnel</h2>
+        </div>
+        <div class="toolbar-actions">
+          <button id="autonomousIngestButton" class="secondary-button">Run autonomous intake</button>
+          <button id="showManualButton" class="primary-button">Upload tender</button>
+        </div>
+      </section>
+
+      <section id="manualIntake" class="panel intake-panel" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Manual intake</p>
+            <h2>Add a tender to the funnel</h2>
+          </div>
+          <button id="closeManualButton" class="icon-button" aria-label="Close manual intake">×</button>
+        </div>
+        <form id="manualForm" class="form-grid">
+          <label>Tender name<input name="title" required value="European Secure Sensor Framework" /></label>
+          <label>
+            Framework
+            <select name="framework">
+              <option>EU EDIP</option>
+              <option>NATO</option>
+              <option>Swedish national</option>
+            </select>
+          </label>
+          <label>Published date<input name="publishedDate" type="date" required value="2026-10-06" /></label>
+          <label>Bid delivery date<input name="deadline" type="date" required value="2027-11-30" /></label>
+          <label>Value (SEK m)<input name="valueSekM" type="number" min="1" value="850" /></label>
+          <label>
+            Component
+            <select name="componentKey">
+              <option value="sensor-suite">EO/IR sensor suite</option>
+              <option value="secure-radio">Secure tactical radio</option>
+              <option value="uas-controller">Unmanned-system controller</option>
+            </select>
+          </label>
+          <label>
+            Supplier
+            <select name="supplierKey">
+              <option value="nordic-cleared">Nordic Optics AB</option>
+              <option value="ownership-review">Baltic Circuits OÜ</option>
+              <option value="restricted-origin">AeroParts Global</option>
+            </select>
+          </label>
+          <div class="form-action">
+            <button class="primary-button" type="submit">Add to intake</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="metrics" class="metrics" aria-label="Portfolio metrics"></section>
+      <section id="funnel" class="funnel" aria-label="Tender funnel"></section>
+
+      <section class="panel live-ingestion">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Live ingestion agent</p>
+            <h2>Evidence-backed candidates from configured sources</h2>
+          </div>
+          <button id="runIngestionButton" class="primary-button">Run ingestion agent</button>
+        </div>
+        <p id="ingestionStatus" class="detail-summary">
+          Connecting to the deployed ingestion service…
+        </p>
+        <div id="ingestedOpportunities" class="ingested-grid"></div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="panel portfolio-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Work queue</p>
+              <h2>All tenders</h2>
+            </div>
+            <select id="stageFilter" class="compact-select" aria-label="Filter by stage">
+              <option value="all">All stages</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tender</th>
+                  <th>Source</th>
+                  <th>Fit</th>
+                  <th>Stage</th>
+                  <th>Deadline</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="tenderTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside id="detailPanel" class="panel detail-panel"></aside>
+      </section>
+
+      <section class="panel agent-control-room">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Agent control plane</p>
+            <h2>Workload, autonomy, and decision boundaries</h2>
+          </div>
+          <span class="run-status"><span class="status-dot"></span>All services available</span>
+        </div>
+        <div id="agentStatus" class="agent-status-grid"></div>
+      </section>
+
+      <section class="panel operating-model">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Operating model</p>
+            <h2>Agent boundaries across the pipeline</h2>
+          </div>
+          <span class="run-status">Human-controlled gates</span>
+        </div>
+        <div id="agentBoundaries" class="boundary-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      Demonstration only. Agents operate on unclassified metadata; the Export-Control Officer and
+      Bid Director retain regulated decisions.
+    </footer>
+  </body>
+</html>

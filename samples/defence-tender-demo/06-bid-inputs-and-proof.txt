@@ -1,0 +1,48 @@
+FICTIONAL DEMO - UNCLASSIFIED TEST DATA
+Reference: FDLA-2026-042
+
+The following values are invented for this test only. Enter only the values
+that the portal asks for; the names below do not identify real organisations.
+
+BID INPUTS
+
+Destination countries (ISO codes):
+SE
+
+End user:
+Fictional Defence Logistics Agency
+
+First delivery date:
+2027-09-01
+
+Products, one per line (name | description):
+Northstar Classroom Workstation | Fictional commercial training workstation; 16 GB memory and 512 GB storage; indoor use with synthetic data only.
+Northstar Offline Training Kit | Fictional inventory training application and backup media; no operational network connection.
+
+Suppliers, one per line (name | country | ultimate owner):
+Northstar Training Systems AB | SE | Northstar Demo Holdings AB
+Example Classroom Services AB | SE | Example Demo Holdings AB
+
+Example Classroom Services AB is a proposed training subcontractor. All names
+and ownership are fictional. They have not been screened or verified.
+
+PROOF REGISTER EXAMPLES - PLACEHOLDERS ONLY
+
+The portal records where proof is kept, not the proof file. These demo references
+are invented and must never be treated as actual certificates or approvals.
+
+Type: Security-of-supply statement
+Title: DEMO ONLY - parts and escalation plan
+Where it is kept: DEMO-PLACEHOLDER / supply-plan (no actual document)
+Supplier: Northstar Training Systems AB
+Valid until: leave blank
+
+Type: Other
+Title: DEMO ONLY - export review pending
+Where it is kept: DEMO-PLACEHOLDER / export-review (no actual approval)
+Supplier: Northstar Training Systems AB
+Valid until: leave blank
+
+Do not record an invented facility clearance or licence as real proof. For a
+real tender, a responsible person must verify the actual document, owner,
+validity and any necessary authorisation before relying on an entry.

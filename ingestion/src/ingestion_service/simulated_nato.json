@@ -1,0 +1,50 @@
+[
+  {
+    "sample": true,
+    "sampleNotice": "SIMULATED. NATO procurement portals (NSPA, NCIA) have no public machine-readable feed, so this notice is invented to show how a NATO source would flow into intake. Not a real procurement; do not bid.",
+    "externalReference": "NATO-SIM-NCIA-2026-0101",
+    "title": "Deployable Tactical Radio Terminals and Key Management (Simulated)",
+    "issuingAuthority": "Simulated NATO Communications and Information Agency",
+    "publishedAt": "2026-10-20T08:00:00Z",
+    "responseDueAt": "2027-03-15T16:00:00Z",
+    "estimatedValue": 38000000,
+    "currency": "EUR",
+    "regions": ["NATO"],
+    "procurementType": "Invitation for Bid",
+    "summary": "Simulated request for deployable tactical radio terminals with encrypted data transport and key management for allied land forces. Bidders need a facility security clearance and must show security of supply.",
+    "capabilityTags": ["secure communications", "command and control"],
+    "provenanceUrl": "https://www.nato.int/en/work-with-us/business-and-project-opportunities/procurement-opportunities"
+  },
+  {
+    "sample": true,
+    "sampleNotice": "SIMULATED. NATO procurement portals (NSPA, NCIA) have no public machine-readable feed, so this notice is invented to show how a NATO source would flow into intake. Not a real procurement; do not bid.",
+    "externalReference": "NATO-SIM-NSPA-2026-0202",
+    "title": "Ground Surveillance Radar Sustainment (Simulated)",
+    "issuingAuthority": "Simulated NATO Support and Procurement Agency",
+    "publishedAt": "2026-10-27T08:00:00Z",
+    "responseDueAt": "2027-02-26T16:00:00Z",
+    "estimatedValue": 12500000,
+    "currency": "EUR",
+    "regions": ["NATO"],
+    "procurementType": "Request for Quotation",
+    "summary": "Simulated sustainment and spares supply for ground surveillance radars across several NATO member nations, with delivery to more than one country.",
+    "capabilityTags": ["sensors"],
+    "provenanceUrl": "https://www.nato.int/en/work-with-us/business-and-project-opportunities/procurement-opportunities"
+  },
+  {
+    "sample": true,
+    "sampleNotice": "SIMULATED. NATO procurement portals (NSPA, NCIA) have no public machine-readable feed, so this notice is invented to show how a NATO source would flow into intake. Not a real procurement; do not bid.",
+    "externalReference": "NATO-SIM-NCIA-2026-0303",
+    "title": "Cloud Hosting for Office Productivity Tools (Simulated)",
+    "issuingAuthority": "Simulated NATO Communications and Information Agency",
+    "publishedAt": "2026-11-02T08:00:00Z",
+    "responseDueAt": "2027-01-31T16:00:00Z",
+    "estimatedValue": 2000000,
+    "currency": "EUR",
+    "regions": ["NATO"],
+    "procurementType": "Request for Information",
+    "summary": "Simulated general office software hosting. Included so the screening agent shows it can also reject notices that do not fit.",
+    "capabilityTags": [],
+    "provenanceUrl": "https://www.nato.int/en/work-with-us/business-and-project-opportunities/procurement-opportunities"
+  }
+]

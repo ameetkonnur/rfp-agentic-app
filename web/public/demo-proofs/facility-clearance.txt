@@ -1,0 +1,11 @@
+SIMULATED PROOF - NOT A REAL SECURITY CLEARANCE
+
+Fictional facility clearance record for the demonstration tender shown in the portal.
+Holder: Demo Nordic Assemblies (fictional).
+Register reference: SIM-FAC-001.
+Scope: fictional communications assembly site, for demonstration only.
+Validity: use the simulated valid-until date shown on this tender's proof register.
+One scenario deliberately contains expired proof to demonstrate a compliance hold.
+
+This document grants no authority to handle classified information. No real
+certificate, personal data or classified material is included.

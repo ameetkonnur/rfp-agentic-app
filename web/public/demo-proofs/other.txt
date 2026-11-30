@@ -1,0 +1,8 @@
+SIMULATED PROOF - NOT A REAL TEST REPORT
+
+Fictional cyber configuration test report, reference SIM-CYBER-001.
+Scope: the three simulated components listed in the demonstration tender.
+Checks illustrated: configuration traceability, access controls and signed updates.
+Result: simulated evidence on file; no actual product has been tested or certified.
+
+This report is deliberately missing from the incomplete proposal scenario.

@@ -1,0 +1,49 @@
+SIMULATED SAMPLE - FICTIONAL AND UNCLASSIFIED
+For portal testing only. This is not a real tender or procurement notice.
+
+INVITATION TO TENDER
+
+Tender title: Maritime Safety Monitoring Equipment
+Buyer: Example Harbor Authority (fictional)
+Reference: EHA-2026-TEST-014
+Procurement framework: Example Public Procurement Framework (fictional)
+Issue date: 19 November 2026
+Submission deadline: 15 February 2027, 16:00 Central European Time
+Estimated contract value: SEK 1,200,000, excluding VAT
+
+1. Purpose
+The Example Harbor Authority invites suppliers to offer commercial equipment
+for monitoring general maritime safety conditions in the harbor. The equipment
+will support routine observation and operational planning. This sample contains
+no classified, restricted, or real operational information.
+
+2. Requested goods and services
+- Twelve commercially available monitoring units suitable for outdoor use.
+- Initial setup and connection to the buyer's test environment.
+- User training for up to ten staff members.
+- One year of basic support and warranty service.
+
+3. Delivery
+Deliver the equipment to Example Harbor, Sweden (fictional), no later than
+31 March 2027. The supplier should state any assumptions about delivery and
+installation dates in its offer.
+
+4. Requirements
+- Describe the proposed equipment and identify the manufacturer and model.
+- State the country of manufacture and identify any proposed subcontractors.
+- Explain how the offer meets each requested item in section 2.
+- Provide a delivery plan, warranty terms, support arrangements, and price.
+- Identify any assumptions, exclusions, or items that require buyer confirmation.
+- Do not include classified or restricted information in the response.
+
+5. Offer format
+Submit a short technical description, a completed price breakdown, a delivery
+plan, and a list of proposed subcontractors. Clearly mark any requirement that
+the offer does not meet or for which information is not yet available.
+
+6. Evaluation (illustrative only)
+The buyer will consider completeness, fit to the requested scope, delivery
+plan, support terms, and total price. These example criteria are included only
+to exercise the portal's document-reading flow; they are not legal guidance.
+
+END OF SIMULATED SAMPLE

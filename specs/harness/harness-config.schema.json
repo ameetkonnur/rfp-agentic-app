@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/agent-harness-config-v1alpha1.json",
+  "title": "Shared Agent Harness configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "agentic-bid/v1alpha1"
+    },
+    "kind": {
+      "const": "HarnessConfig"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "environment",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "registries",
+        "stores",
+        "queue",
+        "adapters",
+        "modelProfiles",
+        "policy",
+        "telemetry",
+        "defaults",
+        "killSwitches"
+      ],
+      "properties": {
+        "registries": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "agentSpecs",
+            "bindings",
+            "capabilities"
+          ],
+          "properties": {
+            "agentSpecs": {
+              "$ref": "#/$defs/reference"
+            },
+            "bindings": {
+              "$ref": "#/$defs/reference"
+            },
+            "capabilities": {
+              "$ref": "#/$defs/reference"
+            }
+          }
+        },
+        "stores": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "runState",
+            "audit",
+            "artifacts"
+          ],
+          "properties": {
+            "runState": {
+              "$ref": "#/$defs/reference"
+            },
+            "audit": {
+              "$ref": "#/$defs/reference"
+            },
+            "artifacts": {
+              "$ref": "#/$defs/reference"
+            },
+            "checkpoints": {
+              "$ref": "#/$defs/reference"
+            }
+          }
+        },
+        "queue": {
+          "$ref": "#/$defs/reference"
+        },
+        "adapters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "implementation",
+              "enabled"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "implementation": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "enabled": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "modelProfiles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "provider",
+              "connectionRef",
+              "model",
+              "allowedClassifications"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "provider": {
+                "type": "string"
+              },
+              "connectionRef": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "allowedClassifications": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "structuredOutput": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "engine",
+            "bundleRef",
+            "defaultDecision"
+          ],
+          "properties": {
+            "engine": {
+              "type": "string"
+            },
+            "bundleRef": {
+              "type": "string"
+            },
+            "defaultDecision": {
+              "const": "deny"
+            }
+          }
+        },
+        "telemetry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "serviceName",
+            "contentCapture"
+          ],
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "serviceName": {
+              "type": "string"
+            },
+            "contentCapture": {
+              "enum": [
+                "none",
+                "metadata-only",
+                "policy-controlled"
+              ]
+            }
+          }
+        },
+        "defaults": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "maxRunSeconds",
+            "maxModelCalls",
+            "maxToolCalls",
+            "maxRetries",
+            "maxConcurrentRuns"
+          ],
+          "properties": {
+            "maxRunSeconds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxModelCalls": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "maxToolCalls": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "maxRetries": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "maxConcurrentRuns": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "gracefulShutdownSeconds": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "killSwitches": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "global",
+            "externalWrites"
+          ],
+          "properties": {
+            "global": {
+              "type": "boolean"
+            },
+            "externalWrites": {
+              "type": "boolean"
+            },
+            "modelCalls": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "reference"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

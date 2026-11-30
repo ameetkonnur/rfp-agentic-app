@@ -1,0 +1,86 @@
+apiVersion: agentic-bid/v1alpha1
+kind: HarnessConfig
+
+metadata:
+  name: agentic-bid-harness
+  environment: development
+  version: 0.1.0
+
+spec:
+  registries:
+    agentSpecs:
+      type: git-directory
+      reference: specs/agent-definitions
+    bindings:
+      type: git-directory
+      reference: specs/bindings/custom
+    capabilities:
+      type: application-registry
+      reference: capability-registry
+
+  stores:
+    runState:
+      type: relational-database
+      reference: harness-run-store
+    audit:
+      type: append-only-database
+      reference: harness-audit-store
+    artifacts:
+      type: object-storage
+      reference: harness-artifact-store
+    checkpoints:
+      type: relational-database
+      reference: harness-checkpoint-store
+
+  queue:
+    type: durable-queue
+    reference: harness-run-queue
+
+  adapters:
+    - id: custom-state-machine
+      implementation: adapters.custom.CustomStateMachineAdapter
+      version: 0.1.0
+      enabled: true
+    - id: langgraph
+      implementation: adapters.langgraph.LangGraphAdapter
+      version: configured-at-deploy-time
+      enabled: false
+    - id: microsoft-agent-framework
+      implementation: adapters.microsoft_agent_framework.MicrosoftAgentFrameworkAdapter
+      version: configured-at-deploy-time
+      enabled: false
+
+  modelProfiles:
+    - id: unclassified-general
+      provider: azure-openai-compatible
+      connectionRef: model-connection-unclassified
+      model: configured-at-deploy-time
+      region: configured-at-deploy-time
+      allowedClassifications:
+        - public
+        - unclassified
+        - internal
+      structuredOutput: true
+
+  policy:
+    engine: application-policy-engine
+    bundleRef: policies/agent-harness
+    defaultDecision: deny
+
+  telemetry:
+    provider: open-telemetry
+    serviceName: agentic-bid-harness
+    contentCapture: metadata-only
+
+  defaults:
+    maxRunSeconds: 1800
+    maxModelCalls: 100
+    maxToolCalls: 1000
+    maxRetries: 2
+    maxConcurrentRuns: 10
+    gracefulShutdownSeconds: 60
+
+  killSwitches:
+    global: false
+    externalWrites: false
+    modelCalls: false

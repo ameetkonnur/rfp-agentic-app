@@ -1,0 +1,10 @@
+SIMULATED PROOF - NOT A REAL EXPORT LICENCE
+
+Fictional supplier permission statement, reference SIM-LIC-001.
+Supplier: the fictional supplier named on this tender's proof register entry.
+Scope: the simulated component listed in the tender's bid inputs.
+Validity: use the simulated register date. Re-export conditions require officer review.
+
+This example is not issued by any authority and permits no actual export,
+transfer, import or re-export. Missing statements are deliberately absent from
+one demonstration scenario so the officer can identify the gap.
